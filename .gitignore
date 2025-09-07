@@ -1,0 +1,47 @@
+# Logs
+*.log
+/var/log/
+
+# Cache directories
+/var/cache/
+/tmp/
+
+# SSL certificates and keys
+*.pem
+*.key
+*.crt
+*.csr
+/etc/letsencrypt/
+
+# System files
+/var/run/
+/var/lib/unbound/
+/var/lib/dnsdist/
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp

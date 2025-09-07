@@ -1,0 +1,12 @@
+[Unit]
+Description=DNS Blocklist Update Timer
+Documentation=https://github.com/EinsPommes/DNS-Resolver
+Requires=blocklist-update.service
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1800
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,34 @@
+[Unit]
+Description=Unbound DNS Resolver
+Documentation=https://nlnetlabs.nl/projects/unbound/about/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=unbound
+Group=unbound
+ExecStart=/usr/sbin/unbound -d
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/unbound /var/cache/unbound /var/log /var/run
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=1G
+
+# Environment
+Environment=UNBOUND_ROOT_HINTS_FILE=/var/lib/unbound/root.hints
+
+[Install]
+WantedBy=multi-user.target

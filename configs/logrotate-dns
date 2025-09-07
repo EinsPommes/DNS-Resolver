@@ -1,0 +1,61 @@
+# Logrotate configuration for DNS Resolver
+# Place this file in /etc/logrotate.d/dns-resolver
+
+/var/log/blocklist-update.log {
+    daily
+    missingok
+    rotate 30
+    compress
+    delaycompress
+    notifempty
+    create 644 root root
+    postrotate
+        systemctl reload blocklist-update.service > /dev/null 2>&1 || true
+    endscript
+}
+
+/var/log/dns-resolver-install.log {
+    weekly
+    missingok
+    rotate 12
+    compress
+    delaycompress
+    notifempty
+    create 644 root root
+}
+
+/var/log/dns-resolver-configure.log {
+    weekly
+    missingok
+    rotate 12
+    compress
+    delaycompress
+    notifempty
+    create 644 root root
+}
+
+/var/log/unbound.log {
+    daily
+    missingok
+    rotate 7
+    compress
+    delaycompress
+    notifempty
+    create 644 unbound unbound
+    postrotate
+        systemctl reload unbound > /dev/null 2>&1 || true
+    endscript
+}
+
+/var/log/dnsdist.log {
+    daily
+    missingok
+    rotate 7
+    compress
+    delaycompress
+    notifempty
+    create 644 dnsdist dnsdist
+    postrotate
+        systemctl reload dnsdist > /dev/null 2>&1 || true
+    endscript
+}

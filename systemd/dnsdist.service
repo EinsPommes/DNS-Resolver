@@ -1,0 +1,32 @@
+[Unit]
+Description=dnsdist DNS Load Balancer
+Documentation=https://dnsdist.org/
+After=network-online.target unbound.service
+Wants=network-online.target
+Requires=unbound.service
+
+[Service]
+Type=simple
+User=dnsdist
+Group=dnsdist
+ExecStart=/usr/bin/dnsdist --supervised --disable-syslog
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dnsdist /var/log /var/run
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,29 @@
+[Unit]
+Description=DNS Blocklist Update Service
+Documentation=https://github.com/EinsPommes/DNS-Resolver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/opt/dns-resolver/scripts/update-blocklists.sh
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=1800
+TimeoutStopSec=30
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/cache/blocklists /etc/unbound/blocklists /var/log /var/run
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
